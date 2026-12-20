@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sous-titres SDH Local · Nuages de Couleurs</title>
+  <meta name="description" content="Générateur gratuit de sous-titres accessibles FR/EN/SDH (SRT/VTT) 100 % local dans le navigateur via Whisper open-source — zéro serveur, zéro suivi, par Nuages de Couleurs (RNA W763012103).">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-main" id="skip-link">Aller à l'outil</a>
+
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand-group">
+        <span class="kicker" id="kicker-text">NUAGES DE COULEURS · ACCESSIBILITÉ · 100 % LOCAL</span>
+        <h1 class="brand-title" id="brand-title">Sous-titres SDH Local<span class="dot">.</span></h1>
+      </div>
+      <div class="mast-controls">
+        <span class="status-pill" id="backend-pill" aria-live="polite">Confidentialité · 0 serveur</span>
+        <div class="pill-group" role="group" aria-label="Langue / Language">
+          <button type="button" class="pill-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="pill-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main" class="stack" tabindex="-1">
+      <section class="privacy-banner" role="note" aria-label="Confidentialité">
+        <strong id="privacy-title">100 % dans votre navigateur (RGPD) :</strong>
+        <span id="privacy-body">Zéro serveur · Zéro envoi audio · Zéro cookie — les modèles Whisper restent en cache local pour fonctionner hors ligne après le premier chargement.</span>
+      </section>
+
+      <section class="panel" aria-labelledby="step1-heading">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" id="step1-kicker">ÉTAPE 01 · SOURCE AUDIO OU VIDÉO</span>
+            <h2 id="step1-heading">Charger un extrait à sous-titrer</h2>
+          </div>
+          <span class="meta-badge" id="clip-badge">Aucun fichier</span>
+        </div>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-describedby="dropzone-hint">
+          <input type="file" id="file-input" class="visually-hidden" accept="audio/*,video/*">
+          <p class="drop-title" id="dropzone-title">Glissez un fichier audio ou vidéo ici</p>
+          <p class="drop-hint" id="dropzone-hint">MP3, WAV, M4A, OGG, WebM ou MP4 · reste uniquement en mémoire vive (RAM).</p>
+          <div class="drop-actions">
+            <button type="button" class="btn-secondary" id="pick-file-btn">Choisir un fichier</button>
+            <button type="button" class="btn-secondary" id="sample-btn">Tester avec l'extrait FR (6 s)</button>
+            <button type="button" class="btn-secondary" id="mic-btn" hidden>Enregistrer au micro</button>
+          </div>
+        </div>
+
+        <div class="audio-preview" id="audio-preview" hidden>
+          <audio id="audio-player" controls preload="metadata"></audio>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="step2-heading">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" id="step2-kicker">ÉTAPE 02 · PARAMÈTRES WHISPER &amp; SDH</span>
+            <h2 id="step2-heading">Configurer la transcription locale</h2>
+          </div>
+          <span class="meta-badge" id="model-badge">Modèle non téléchargé</span>
+        </div>
+
+        <div class="controls-grid">
+          <label class="field">
+            <span class="field-label" id="lbl-language">Langue parlée</span>
+            <select id="language-select">
+              <option value="fr" selected>Français</option>
+              <option value="en">English</option>
+              <option value="auto">Détection auto</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label" id="lbl-model">Modèle Whisper open-source</span>
+            <select id="model-select">
+              <option value="tiny" selected>Whisper Tiny · rapide (~41 Mo WASM)</option>
+              <option value="base">Whisper Base · plus précis FR (~75 Mo WASM)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="sdh-checkbox" checked>
+          <span id="lbl-sdh">Format SDH accessible (≤ 42 car./ligne · 2 lignes max, découpage proportionnel)</span>
+        </label>
+
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" id="clear-btn">Effacer (vider la mémoire)</button>
+          <button type="button" class="btn-primary" id="run-btn" disabled>Générer les sous-titres (.SRT / .VTT)</button>
+        </div>
+
+        <div class="status-box" id="status-box" hidden>
+          <div class="status-top">
+            <span id="status-text" aria-live="polite">Prêt.</span>
+            <span class="status-meta" id="status-meta"></span>
+          </div>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="step3-heading">
+        <div class="panel-head">
+          <div>
+            <span class="kicker" id="step3-kicker">ÉTAPE 03 · RELECTURE &amp; EXPORT ACCESSIBLE</span>
+            <h2 id="step3-heading">Éditer et télécharger .SRT / .VTT</h2>
+          </div>
+          <span class="compliance-badge" id="compliance-badge" aria-live="polite">En attente</span>
+        </div>
+
+        <div class="tags-bar" role="group" aria-label="Balises sonores SDH">
+          <span class="tags-label" id="lbl-tags">Balises sonores :</span>
+          <button type="button" class="tag-btn" data-cue="[musique]">[musique]</button>
+          <button type="button" class="tag-btn" data-cue="[rires]">[rires]</button>
+          <button type="button" class="tag-btn" data-cue="[applaudissements]">[applaudissements]</button>
+          <button type="button" class="tag-btn" data-cue="[bruit de fond]">[bruit de fond]</button>
+          <button type="button" class="tag-btn" data-cue="[voix off]">[voix off]</button>
+        </div>
+
+        <label class="visually-hidden" for="srt-editor" id="lbl-editor">Aperçu SRT modifiable</label>
+        <textarea id="srt-editor" class="srt-editor" rows="12" spellcheck="true" placeholder="Les sous-titres générés apparaîtront ici. Relisez les noms propres et ajoutez les balises sonores utiles aux publics sourds et malentendants."></textarea>
+
+        <div class="actions-row actions-between">
+          <span class="helper-note" id="export-note">Les exports .SRT et .VTT reflètent directement vos modifications ci-dessus.</span>
+          <div class="btn-group">
+            <button type="button" class="btn-secondary" id="copy-btn" disabled>Copier</button>
+            <button type="button" class="btn-secondary" id="dl-vtt-btn" disabled>Télécharger .VTT</button>
+            <button type="button" class="btn-primary" id="dl-srt-btn" disabled>Télécharger .SRT</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span id="foot-note">Association Nuages de Couleurs (Loi 1901 · RNA W763012103 · SIRET 811 115 997 00017) · Zéro compte · Zéro cookie · CC BY-SA 4.0</span>
+      <nav class="foot-links" aria-label="Liens pédagogiques">
+        <a href="https://nuagedescouleurs.org/programme-2027.html" target="_blank" rel="noopener noreferrer" id="link-prog">Programme 2027</a>
+        <a href="https://nuagedescouleurs.org/ressources.html" target="_blank" rel="noopener noreferrer" id="link-res">Ressources</a>
+        <a href="https://huggingface.co/spaces/nuages-de-couleurs/vrai-ou-synthetique" target="_blank" rel="noopener noreferrer" id="link-quiz">Atelier Vrai ou Synthétique ?</a>
+        <a href="https://github.com/nuages-de-couleurs/oeil-critique-curriculum" target="_blank" rel="noopener noreferrer" id="link-repo">GitHub (CC BY-SA 4.0)</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

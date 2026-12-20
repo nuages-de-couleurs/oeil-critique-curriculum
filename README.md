@@ -42,6 +42,8 @@
 | [kits-enseignants/grille_5_reflexes_image_ia.md](kits-enseignants/grille_5_reflexes_image_ia.md) | Fiche imprimable 1 page : *5 réflexes pour analyser une image IA* / *Printable 5-habit checklist* | Printable · FR/EN |
 | [kits-enseignants/fiche_animation_30min_clemi.md](kits-enseignants/fiche_animation_30min_clemi.md) | Guide d'animation 30 min, accessibilité & *Semaine de la presse* (15–28 mars 2027) | Facilitator kit |
 | [hf-space-blueprint/README.md](hf-space-blueprint/README.md) | Plan de démo interactive libre (*« Vrai ou Synthétique ? »*) pour Hugging Face Spaces | Blueprint |
+| [hf-space-demo/README.md](hf-space-demo/README.md) | **Space €0 en ligne :** [Vrai ou Synthétique ? · L'Œil Critique](https://huggingface.co/spaces/nuages-de-couleurs/vrai-ou-synthetique) (quiz FR/EN, zéro cookie) | Static Space · FR/EN |
+| [hf-space-sdh-local/README.md](hf-space-sdh-local/README.md) | **Space €0 en ligne :** [Sous-titres SDH Local](https://huggingface.co/spaces/nuages-de-couleurs/sous-titres-sdh-local) (Whisper Transformers.js 100 % dans le navigateur, zéro serveur) | Static Space · FR/EN/SDH |
 
 ### Topics GitHub recommandés / Suggested Repository Topics
 `ai-literacy` · `ai-in-education` · `ethical-ai` · `media-literacy` · `open-educational-resources` · `cinema-education` · `french` · `nonprofit`
