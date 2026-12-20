@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vrai ou Synthétique ? · L'Œil Critique · Nuages de Couleurs</title>
+  <meta name="description" content="Atelier interactif gratuit d'éducation au cinéma et à l'IA éthique (13–25 ans) par l'association Nuages de Couleurs (RNA W763012103).">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#quiz-app" id="skip-link">Aller à l'atelier</a>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand-group">
+        <span class="kicker" id="kicker-text">NUAGES DE COULEURS · ATELIER GRATUIT · 13–25 ANS</span>
+        <h1 class="brand-title" id="brand-title">Vrai ou Synthétique ?<span class="dot">.</span></h1>
+      </div>
+      <div class="mast-controls">
+        <span class="progress-pill" id="progress-pill" aria-live="polite">Cas 1 / 6 · Score 0</span>
+        <div class="pill-group" role="group" aria-label="Langue / Language">
+          <button type="button" class="pill-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="pill-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="quiz-app" tabindex="-1"></main>
+
+    <footer class="foot">
+      <span id="foot-note">Association Nuages de Couleurs (Loi 1901 · RNA W763012103) · Zéro compte · Zéro cookie · CC BY-SA 4.0</span>
+      <nav class="foot-links" aria-label="Liens pédagogiques">
+        <a href="https://nuagedescouleurs.org/programme-2027.html" target="_blank" rel="noopener noreferrer" id="link-prog">Programme 2027</a>
+        <a href="https://github.com/nuages-de-couleurs/oeil-critique-curriculum" target="_blank" rel="noopener noreferrer" id="link-repo">Dépôt GitHub (CC BY-SA 4.0)</a>
+      </nav>
+    </footer>
+  </div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
