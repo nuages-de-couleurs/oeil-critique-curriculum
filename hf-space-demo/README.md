@@ -6,7 +6,7 @@ colorTo: red
 sdk: static
 pinned: false
 license: cc-by-sa-4.0
-short_description: "Atelier gratuit d'éducation au cinéma et à l'IA éthique (Nuages de Couleurs)"
+short_description: "Atelier gratuit cinéma & IA éthique — Nuages de Couleurs"
 ---
 
 # Vrai ou Synthétique ? · L'Œil Critique (2027)
